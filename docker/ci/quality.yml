@@ -1,0 +1,32 @@
+.cq_ext:
+  when: manual
+  image: registry.gitlab.com/102.team/booking-mates-api/test:latest
+  stage: test
+  needs:
+    - Build Test Image
+  tags:
+    - test
+  only:
+    - main
+
+Pint:
+  extends:
+    - .prod
+    - .cq_ext
+  script:
+    - vendor/bin/pint --test
+
+PHPUnit:
+  extends:
+    - .prod
+    - .cq_ext
+  script:
+    #    - php artisan migrate
+    - php artisan test
+
+PHPStan:
+  extends:
+    - .prod
+    - .cq_ext
+  script:
+    - vendor/bin/phpstan analyse app --memory-limit=-1

@@ -1,0 +1,29 @@
+Deploy Production:
+  stage: deploy
+  when: on_success
+  extends:
+    - .login
+    - .prod
+  tags:
+    - deploy
+  script:
+    - docker stack deploy -c ./docker/swarm.yml --with-registry-auth bookings
+  needs:
+    - Build API
+    - Build Worker
+
+Reload Production:
+  stage: deploy
+  when: manual
+  extends:
+    - .login
+    - .prod
+  tags:
+    - deploy
+  needs:
+    - Deploy Production
+  script:
+    - docker stack deploy -c ./docker/swarm.yml --with-registry-auth bookings
+    - docker exec $(docker ps -q -f name=bookings_worker) php artisan cache:clear
+    - docker exec $(docker ps -q -f name=bookings_nginx) service nginx reload || true
+

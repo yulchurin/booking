@@ -1,0 +1,13 @@
+.prod:
+  only:
+    - main
+  environment:
+    name: production
+    url: https://bookingmates.pro
+
+.dev:
+  only:
+    - dev
+  environment:
+    name: development
+    url: https://bookingmates.tech

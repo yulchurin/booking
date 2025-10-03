@@ -1,0 +1,13 @@
+Build Vendor:
+  when: manual
+  stage: vendor
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - cp $DOT_ENV $CI_PROJECT_DIR/dot.env
+    - docker pull registry.gitlab.com/102.team/booking-mates-api/composer:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-api/composer:latest --tag registry.gitlab.com/102.team/booking-mates-api/composer:latest -f ./docker/server/composer/Dockerfile .
+    - docker push registry.gitlab.com/102.team/booking-mates-api/composer:latest

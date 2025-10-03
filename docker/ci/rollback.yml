@@ -1,0 +1,11 @@
+Rollback Production:
+  stage: deploy
+  when: manual
+  extends:
+    - .login
+    - .prod
+  needs:
+    - Deploy Production
+  script:
+    - docker service rollback bookings_app
+    - docker service rollback bookings_worker

@@ -1,0 +1,25 @@
+Build Base UNIT Image:
+  when: manual
+  stage: base
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - docker pull registry.gitlab.com/102.team/booking-mates-api/unit:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-api/unit:latest --tag registry.gitlab.com/102.team/booking-mates-api/unit:latest -f ./docker/hub/unit/Dockerfile .
+    - docker push registry.gitlab.com/102.team/booking-mates-api/unit:latest
+
+Build Base CLI Image:
+  when: manual
+  stage: base
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - docker pull registry.gitlab.com/102.team/booking-mates-api/cli:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-api/cli:latest --tag registry.gitlab.com/102.team/booking-mates-api/cli:latest -f ./docker/hub/cli/Dockerfile .
+    - docker push registry.gitlab.com/102.team/booking-mates-api/cli:latest

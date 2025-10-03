@@ -1,0 +1,1 @@
+1 0 * * * certbot certonly -v --keep --email yulchurin@gmail.com --agree-tos --no-eff-email --duplicate --expand --webroot --cert-name mactape.pro -w /etc/letsencrypt -d mactape.pro --key-type ecdsa

@@ -1,0 +1,12 @@
+Build Test Image:
+  when: manual
+  stage: prepare
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - docker pull registry.gitlab.com/102.team/booking-mates-api/test:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-api/test:latest --tag registry.gitlab.com/102.team/booking-mates-api/test:latest -f ./docker/server/test/Dockerfile .
+    - docker push registry.gitlab.com/102.team/booking-mates-api/test:latest

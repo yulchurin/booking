@@ -1,0 +1,29 @@
+Build API:
+  when: always
+  stage: build
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - cp $DOT_ENV $CI_PROJECT_DIR/dot.env
+    - docker pull registry.gitlab.com/102.team/booking-mates-api/api:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-api/api:latest --tag registry.gitlab.com/102.team/booking-mates-api/api:latest -f ./docker/server/api/Dockerfile .
+    - docker push registry.gitlab.com/102.team/booking-mates-api/api:latest
+
+Build Worker:
+  stage: build
+  when: on_success
+  needs:
+    - Build API
+  extends:
+    - .login
+    - .prod
+  tags:
+    - build
+  script:
+    - cp $DOT_ENV $CI_PROJECT_DIR/dot.env
+    - docker pull registry.gitlab.com/102.team/booking-mates-api/worker:latest || true
+    - docker build --cache-from registry.gitlab.com/102.team/booking-mates-api/worker:latest --tag registry.gitlab.com/102.team/booking-mates-api/worker:latest -f ./docker/server/worker/Dockerfile .
+    - docker push registry.gitlab.com/102.team/booking-mates-api/worker:latest

@@ -1,0 +1,20 @@
+stages:
+  # - base
+  # - prepare
+  # - test
+  - vendor
+  - build
+  - deploy
+  - migrate
+
+include:
+  - docker/ci/ext.yml
+  - docker/ci/dependencies.yml
+  - docker/ci/environments.yml
+  # - docker/ci/base.yml
+  # - docker/ci/build-cq.yml
+  # - docker/ci/quality.yml
+  - docker/ci/build.yml
+  - docker/ci/deploy.yml
+  - docker/ci/migrations.yml
+  - docker/ci/rollback.yml

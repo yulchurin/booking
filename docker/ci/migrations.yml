@@ -1,0 +1,15 @@
+Migrate Production:
+  stage: migrate
+  when: delayed
+  start_in: 15 seconds
+  extends:
+    - .login
+    - .prod
+  tags:
+    - deploy
+  needs:
+    - Deploy Production
+  script:
+    - docker exec $(docker ps -q -f name=bookings_worker) php artisan migrate --force
+    - docker exec $(docker ps -q -f name=bookings_worker) php artisan operations:process
+    # - docker exec $(docker ps -q -f name=bookings_nginx) service nginx reload
